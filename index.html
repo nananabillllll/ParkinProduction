@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkin Production - Professional Sound System Rental Jawa</title>
+    <meta name="description" content="Layanan sewa sound system profesional untuk berbagai acara di wilayah Jawa. Parkin Production menyediakan peralatan audio berkualitas tinggi dengan layanan antar-jemput.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #111111;
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --accent: #ff3366;
+            --text-light: #ffffff;
+            --text-gray: #a0a0a0;
+            --text-dark: #1a1a1a;
+            --gradient-1: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            --gradient-2: linear-gradient(135deg, #ff3366 0%, #ff9933 100%);
+            --gradient-3: linear-gradient(135deg, rgba(0,255,136,0.1) 0%, rgba(0,212,255,0.1) 100%);
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Compact Language Toggle - now inside navbar */
+        .lang-toggle {
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            gap: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            align-items: center;
+        }
+        .lang-btn {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            color: var(--text-gray);
+            background: transparent;
+            border: none;
+        }
+        .lang-btn.active {
+            background: var(--gradient-1);
+            color: var(--bg-dark);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 1.2rem 5%;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(10, 10, 10, 0.98);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-menu a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: 1.5rem 0;
+                border-top: 1px solid rgba(255,255,255,0.05);
+                display: none;
+                z-index: 100;
+            }
+            .nav-menu.active {
+                display: flex;
+                align-items: center;
+                gap: 1.2rem;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .nav-container {
+                justify-content: flex-start;
+            }
+            .lang-toggle {
+                margin-left: auto;
+                margin-right: 0.5rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0,255,136,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,51,102,0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+        .hero-text h1 .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-item {
+            text-align: left;
+        }
+        .stat-item .number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-item .label {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--gradient-1);
+            color: var(--bg-dark);
+            box-shadow: 0 8px 25px rgba(0,255,136,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,255,136,0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary);
+        }
+        .hero-image {
+            position: relative;
+            height: 600px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,255,136,0.2) 0%, rgba(255,51,102,0.2) 100%);
+            z-index: 1;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--gradient-3);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,255,136,0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .service-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .about-image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 280px;
+        }
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .about-img:hover img {
+            transform: scale(1.1);
+        }
+        .about-img.large {
+            grid-column: 1 / -1;
+            height: 350px;
+        }
+        .about-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+        .about-content .highlight {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .owner-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .owner-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .owner-card ul {
+            list-style: none;
+        }
+        .owner-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .owner-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Coverage Section */
+        .coverage {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .map-wrapper {
+            margin-top: 3rem;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .map-container {
+            width: 100%;
+            height: 500px;
+            position: relative;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .coverage-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+        .coverage-tag {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .coverage-tag:hover {
+            background: var(--gradient-3);
+            transform: translateY(-3px);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 400px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            color: white;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .gallery-overlay h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .contact-card:hover {
+            border-color: rgba(0,255,136,0.3);
+            transform: translateX(10px);
+        }
+        .contact-card .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .contact-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .contact-card p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .social-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .social-btn.facebook {
+            background: #1877f2;
+            color: white;
+        }
+        .social-btn.youtube {
+            background: #ff0000;
+            color: white;
+        }
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .contact-cta {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+        }
+        .contact-cta h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .contact-cta p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        footer p {
+            color: var(--text-gray);
+            margin: 0.5rem 0;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 8px 40px rgba(37, 211, 102, 0.8); }
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in {
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .hero-image {
+                height: 400px;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .services-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image-grid {
+                grid-template-columns: 1fr;
+            }
+            .map-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">PARKIN</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" data-id="Beranda" data-en="Home">Beranda</a></li>
+                <li><a href="#services" data-id="Layanan" data-en="Services">Layanan</a></li>
+                <li><a href="#about" data-id="Tentang" data-en="About">Tentang</a></li>
+                <li><a href="#coverage" data-id="Jangkauan" data-en="Coverage">Jangkauan</a></li>
+                <li><a href="#gallery" data-id="Galeri" data-en="Gallery">Galeri</a></li>
+                <li><a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a></li>
+            </ul>
+
+            <!-- Compact Language Toggle — inside navbar -->
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="id" onclick="setLanguage('id')">ID</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <button class="mobile-toggle" id="mobileToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    <span data-id="Sound System" data-en="Sound System">Sound System</span>
+                    <span class="gradient-text" data-id="Profesional" data-en="Professional">Profesional</span>
+                    <span data-id="untuk Setiap Acara" data-en="for Every Event">untuk Setiap Acara</span>
+                </h1>
+                <p class="subtitle" data-id="Layanan sewa peralatan audio berkualitas premium dengan teknisi berpengalaman. Melayani seluruh wilayah Jawa dengan layanan antar-jemput." data-en="Premium quality audio equipment rental with experienced technicians. Serving all Java regions with delivery and pickup services.">Layanan sewa peralatan audio berkualitas premium dengan teknisi berpengalaman. Melayani seluruh wilayah Jawa dengan layanan antar-jemput.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="number">500+</div>
+                        <div class="label" data-id="Acara Sukses" data-en="Successful Events">Acara Sukses</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">6</div>
+                        <div class="label" data-id="Provinsi Jawa" data-en="Java Provinces">Provinsi Jawa</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">24/7</div>
+                        <div class="label" data-id="Dukungan" data-en="Support">Dukungan</div>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="https://wa.me/6285353222333?text=Halo%20Parkin%20Production,%20saya%20ingin%20konsultasi%20sewa%20sound%20system" class="btn btn-primary">
+                        💬 <span data-id="Konsultasi Gratis" data-en="Free Consultation">Konsultasi Gratis</span>
+                    </a>
+                    <a href="#services" class="btn btn-secondary">
+                        🎵 <span data-id="Lihat Layanan" data-en="View Services">Lihat Layanan</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="asset/IMG-20251202-WA0010.jpg" alt="Professional Sound System" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header fade-up">
+            <span class="section-tag" data-id="Layanan Kami" data-en="Our Services">Layanan Kami</span>
+            <h2 class="section-title" data-id="Solusi Audio Lengkap" data-en="Complete Audio Solutions">Solusi Audio Lengkap</h2>
+            <p class="section-subtitle" data-id="Kami menyediakan berbagai layanan profesional untuk memastikan acara Anda berjalan sempurna dengan kualitas suara terbaik." data-en="We provide various professional services to ensure your event runs perfectly with the best sound quality.">Kami menyediakan berbagai layanan profesional untuk memastikan acara Anda berjalan sempurna dengan kualitas suara terbaik.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <div class="service-icon">🎤</div>
+                <h3 data-id="Sound System Premium" data-en="Premium Sound System">Sound System Premium</h3>
+                <p data-id="Peralatan audio berkualitas tinggi dengan teknologi terkini. Line array, mixer digital, dan sistem monitoring profesional untuk hasil suara yang sempurna." data-en="High-quality audio equipment with the latest technology. Line arrays, digital mixers, and professional monitoring systems for perfect sound results.">Peralatan audio berkualitas tinggi dengan teknologi terkini. Line array, mixer digital, dan sistem monitoring profesional untuk hasil suara yang sempurna.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">🎵</div>
+                <h3 data-id="Setup & Teknisi" data-en="Setup & Technicians">Setup & Teknisi</h3>
+                <p data-id="Tim teknisi berpengalaman siap handling setup, soundcheck, dan monitoring selama acara. Garansi performa optimal dari awal hingga akhir acara." data-en="Experienced technician team ready to handle setup, soundcheck, and monitoring during the event. Guaranteed optimal performance from start to finish.">Tim teknisi berpengalaman siap handling setup, soundcheck, dan monitoring selama acara. Garansi performa optimal dari awal hingga akhir acara.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">🚚</div>
+                <h3 data-id="Antar-Jemput Gratis" data-en="Free Delivery-Pickup">Antar-Jemput Gratis</h3>
+                <p data-id="Layanan antar-jemput peralatan ke lokasi acara Anda di seluruh Jawa. Kami handle transportasi dan logistik, Anda tinggal fokus ke acara." data-en="Equipment delivery and pickup services to your event location throughout Java. We handle transportation and logistics, you just focus on the event.">Layanan antar-jemput peralatan ke lokasi acara Anda di seluruh Jawa. Kami handle transportasi dan logistik, Anda tinggal fokus ke acara.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">🎪</div>
+                <h3 data-id="Paket Custom" data-en="Custom Packages">Paket Custom</h3>
+                <p data-id="Paket dapat disesuaikan dengan kebutuhan dan budget acara Anda. Dari acara kecil hingga konser skala besar, kami punya solusinya." data-en="Packages can be customized to your event needs and budget. From small events to large-scale concerts, we have the solution.">Paket dapat disesuaikan dengan kebutuhan dan budget acara Anda. Dari acara kecil hingga konser skala besar, kami punya solusinya.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">💡</div>
+                <h3 data-id="Lighting System" data-en="Lighting System">Lighting System</h3>
+                <p data-id="Tambahan sistem pencahayaan profesional untuk melengkapi kebutuhan acara Anda. Moving head, LED par, dan sistem kontrol lighting modern." data-en="Additional professional lighting systems to complement your event needs. Moving heads, LED pars, and modern lighting control systems.">Tambahan sistem pencahayaan profesional untuk melengkapi kebutuhan acara Anda. Moving head, LED par, dan sistem kontrol lighting modern.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon">🎬</div>
+                <h3 data-id="Event Support" data-en="Event Support">Event Support</h3>
+                <p data-id="Konsultasi event gratis, dokumentasi acara, dan dukungan teknis 24/7. Kami partner terpercaya untuk kesuksesan acara Anda." data-en="Free event consultation, event documentation, and 24/7 technical support. We are your trusted partner for event success.">Konsultasi event gratis, dokumentasi acara, dan dukungan teknis 24/7. Kami partner terpercaya untuk kesuksesan acara Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image-grid fade-up">
+                <div class="about-img">
+                    <img src="asset/473158986_901982021921945_2601569627548629680_n.jpg" alt="Sound Equipment" loading="lazy">
+                </div>
+                <div class="about-img">
+                    <img src="asset/245929697_223002453153242_7190597809124047654_n.jpg" alt="Professional Audio" loading="lazy">
+                </div>
+                <div class="about-img large">
+                    <img src="asset/473438087_901973181922829_4152961325496944468_n.jpg" alt="Live Event" loading="lazy">
+                </div>
+            </div>
+            <div class="about-content fade-up">
+                <span class="section-tag" data-id="Tentang Kami" data-en="About Us">Tentang Kami</span>
+                <h2>
+                    <span data-id="Pengalaman &" data-en="Experience &">Pengalaman &</span><br>
+                    <span class="highlight" data-id="Profesionalisme" data-en="Professionalism">Profesionalisme</span>
+                </h2>
+                <p data-id="Parkin Production adalah penyedia layanan sewa sound system profesional yang telah dipercaya oleh ratusan klien untuk berbagai jenis acara di seluruh Jawa. Didirikan dan dipimpin langsung oleh profesional berpengalaman di bidang audio engineering dan event management." data-en="Parkin Production is a professional sound system rental service provider trusted by hundreds of clients for various types of events throughout Java. Founded and led directly by experienced professionals in audio engineering and event management.">Parkin Production adalah penyedia layanan sewa sound system profesional yang telah dipercaya oleh ratusan klien untuk berbagai jenis acara di seluruh Jawa. Didirikan dan dipimpin langsung oleh profesional berpengalaman di bidang audio engineering dan event management.</p>
+                <p data-id="Dengan peralatan berkualitas tinggi, tim teknisi berpengalaman, dan komitmen terhadap kepuasan pelanggan, kami memastikan setiap acara Anda berjalan lancar dengan kualitas suara terbaik. Dari wedding intimate hingga konser ribuan orang, kami siap menjadi partner terpercaya Anda." data-en="With high-quality equipment, experienced technician team, and commitment to customer satisfaction, we ensure every event runs smoothly with the best sound quality. From intimate weddings to concerts of thousands, we are ready to be your trusted partner.">Dengan peralatan berkualitas tinggi, tim teknisi berpengalaman, dan komitmen terhadap kepuasan pelanggan, kami memastikan setiap acara Anda berjalan lancar dengan kualitas suara terbaik. Dari wedding intimate hingga konser ribuan orang, kami siap menjadi partner terpercaya Anda.</p>
+                <div class="owner-card">
+                    <h4 data-id="Profil Owner - Risdiyan" data-en="Owner Profile - Risdiyan">Profil Owner - Risdiyan</h4>
+                    <ul>
+                        <li data-id="Guru Multimedia di SMKN 1 Banjar" data-en="Multimedia Teacher at SMKN 1 Banjar">Guru Multimedia di SMKN 1 Banjar</li>
+                        <li data-id="Owner CV. Parkin Production" data-en="Owner of CV. Parkin Production">Owner CV. Parkin Production</li>
+                        <li data-id="S2 Manajemen Pendidikan - Universitas Galuh Ciamis" data-en="Master's in Education Management - Galuh University Ciamis">S2 Manajemen Pendidikan - Universitas Galuh Ciamis</li>
+                        <li data-id="S1 Teknik Elektro - Universitas Negeri Jakarta" data-en="Bachelor's in Electrical Engineering - Jakarta State University">S1 Teknik Elektro - Universitas Negeri Jakarta</li>
+                        <li data-id="Berbasis di Kota Banjar, Jawa Barat" data-en="Based in Banjar City, West Java">Berbasis di Kota Banjar, Jawa Barat</li>
+                        <li data-id="Pengalaman 10+ tahun di industri audio" data-en="10+ years experience in audio industry">Pengalaman 10+ tahun di industri audio</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="coverage" id="coverage">
+        <div class="section-header fade-up">
+            <span class="section-tag" data-id="Jangkauan Layanan" data-en="Service Coverage">Jangkauan Layanan</span>
+            <h2 class="section-title" data-id="Melayani Seluruh Jawa" data-en="Serving All Java">Melayani Seluruh Jawa</h2>
+            <p class="section-subtitle" data-id="Kami siap melayani kebutuhan sound system Anda di mana pun lokasi acara Anda berada di pulau Jawa dengan layanan antar-jemput profesional." data-en="We are ready to serve your sound system needs wherever your event location is on Java island with professional delivery and pickup services.">Kami siap melayani kebutuhan sound system Anda di mana pun lokasi acara Anda berada di pulau Jawa dengan layanan antar-jemput profesional.</p>
+        </div>
+        <div class="map-wrapper fade-up">
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4036434.7899999353!2d107.61908899999999!3d-7.2574719!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a1632a1e9e449%3A0x5027a76e356b3c0!2sJawa%2C%20Indonesia!5e0!3m2!1sid!2sid!4v1234567890"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+        <div class="coverage-tags">
+            <div class="coverage-tag fade-up">📍 Jawa Barat</div>
+            <div class="coverage-tag fade-up">📍 DKI Jakarta</div>
+            <div class="coverage-tag fade-up">📍 Banten</div>
+            <div class="coverage-tag fade-up">📍 Jawa Tengah</div>
+            <div class="coverage-tag fade-up">📍 DIY Yogyakarta</div>
+            <div class="coverage-tag fade-up">📍 Jawa Timur</div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header fade-up">
+            <span class="section-tag" data-id="Galeri" data-en="Gallery">Galeri</span>
+            <h2 class="section-title" data-id="Portofolio Acara" data-en="Event Portfolio">Portofolio Acara</h2>
+            <p class="section-subtitle" data-id="Dokumentasi berbagai acara yang telah kami tangani dengan profesional dan sukses." data-en="Documentation of various events we have handled professionally and successfully.">Dokumentasi berbagai acara yang telah kami tangani dengan profesional dan sukses.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-up">
+                <img src="asset/471918401_892740159512798_2507881053510256833_n.jpg" alt="Wedding Event" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3 data-id="Reuni Sekolah" data-en="school reunion">Reuni Sekolah</h3>
+                    <p data-id="Sound system untuk momen spesial Anda" data-en="Sound system for your special moments">Sound system untuk momen spesial Anda</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="asset/IMG-20251202-WA0009.jpg" alt="Concert" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3 data-id="Konser & Festival Musik" data-en="Concert & Music Festival">Konser & Festival Musik</h3>
+                    <p data-id="Setup profesional untuk ribuan penonton" data-en="Professional setup for thousands of audiences">Setup profesional untuk ribuan penonton</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="asset/IMG-20251202-WA0008.jpg" alt="Corporate Event" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3 data-id="Corporate Event & Seminar" data-en="Corporate Event & Seminar">Corporate Event & Seminar</h3>
+                    <p data-id="Audio jernih untuk presentasi profesional" data-en="Clear audio for professional presentations">Audio jernih untuk presentasi profesional</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="asset/IMG-20251202-WA0015.jpg" alt="Outdoor Festival" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3 data-id="Festival & Outdoor Event" data-en="Festival & Outdoor Event">Festival & Outdoor Event</h3>
+                    <p data-id="Powerful sound untuk acara outdoor" data-en="Powerful sound for outdoor events">Powerful sound untuk acara outdoor</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="asset/473158986_901982021921945_2601569627548629680_n.jpg" alt="Team" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3 data-id="Tim Profesional Kami" data-en="Our Professional Team">Tim Profesional Kami</h3>
+                    <p data-id="Teknisi berpengalaman siap melayani" data-en="Experienced technicians ready to serve">Teknisi berpengalaman siap melayani</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="asset/473322126_901994378587376_4219181409259356124_n.jpg" alt="Equipment" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3 data-id="Peralatan Premium" data-en="Premium Equipment">Peralatan Premium</h3>
+                    <p data-id="Sound system berkualitas tinggi" data-en="High-quality sound system">Sound system berkualitas tinggi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header fade-up">
+            <span class="section-tag" data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</span>
+            <h2 class="section-title" data-id="Mari Wujudkan Acara Sempurna" data-en="Let's Create Perfect Events">Mari Wujudkan Acara Sempurna</h2>
+            <p class="section-subtitle" data-id="Tim kami siap membantu Anda merencanakan kebutuhan sound system untuk acara Anda. Hubungi kami sekarang untuk konsultasi gratis!" data-en="Our team is ready to help you plan sound system needs for your event. Contact us now for free consultation!">Tim kami siap membantu Anda merencanakan kebutuhan sound system untuk acara Anda. Hubungi kami sekarang untuk konsultasi gratis!</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-card fade-up">
+                    <div class="icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p data-id="Hubungi kami untuk konsultasi dan pemesanan" data-en="Contact us for consultation and booking">Hubungi kami untuk konsultasi dan pemesanan</p>
+                    <a href="https://wa.me/6285353222333?text=Halo%20Parkin%20Production,%20saya%20ingin%20konsultasi%20sewa%20sound%20system" class="btn btn-primary">085353222333</a>
+                </div>
+                <div class="contact-card fade-up">
+                    <div class="icon">📍</div>
+                    <h3 data-id="Lokasi" data-en="Location">Lokasi</h3>
+                    <p data-id="Kota Banjar, Jawa Barat, Indonesia" data-en="Banjar City, West Java, Indonesia">Kota Banjar, Jawa Barat, Indonesia</p>
+                    <p data-id="Melayani seluruh wilayah Jawa" data-en="Serving all Java regions">Melayani seluruh wilayah Jawa</p>
+                </div>
+                <div class="contact-card fade-up">
+                    <div class="icon">🌐</div>
+                    <h3 data-id="Media Sosial" data-en="Social Media">Media Sosial</h3>
+                    <p data-id="Ikuti kami untuk update terbaru dan portfolio" data-en="Follow us for latest updates and portfolio">Ikuti kami untuk update terbaru dan portfolio</p>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/risdiyan.parkinsound.7" target="_blank" class="social-btn facebook">📘 Facebook</a>
+                        <a href="https://www.youtube.com/@iyan_parkinsound" target="_blank" class="social-btn youtube">▶️ YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-cta fade-up">
+                <h3 data-id="Siap Membantu Anda!" data-en="Ready to Help You!">Siap Membantu Anda!</h3>
+                <p data-id="Konsultasikan kebutuhan sound system acara Anda dengan kami. Dapatkan penawaran terbaik dan solusi yang sesuai dengan budget Anda." data-en="Consult your event sound system needs with us. Get the best offer and solutions that fit your budget.">Konsultasikan kebutuhan sound system acara Anda dengan kami. Dapatkan penawaran terbaik dan solusi yang sesuai dengan budget Anda.</p>
+                <a href="https://wa.me/6285353222333?text=Halo%20Parkin%20Production,%20saya%20ingin%20konsultasi%20sewa%20sound%20system" class="btn btn-primary" style="font-size: 1.1rem; padding: 18px 40px;">
+                    💬 <span data-id="Chat WhatsApp Sekarang" data-en="Chat WhatsApp Now">Chat WhatsApp Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="fade-up">
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin-bottom: 1rem; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PARKIN PRODUCTION</h3>
+            <p data-id="Solusi Sound System Profesional untuk Acara Anda" data-en="Professional Sound System Solution for Your Events">Solusi Sound System Profesional untuk Acara Anda</p>
+            <p style="margin-top: 1.5rem;">&copy; 2024 CV. Parkin Production - <span data-id="Semua Hak Dilindungi" data-en="All Rights Reserved">Semua Hak Dilindungi</span></p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;" data-id="Kota Banjar, Jawa Barat | Melayani Seluruh Jawa" data-en="Banjar City, West Java | Serving All Java">Kota Banjar, Jawa Barat | Melayani Seluruh Jawa</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/6285353222333?text=Halo%20Parkin%20Production,%20saya%20ingin%20konsultasi%20sewa%20sound%20system" class="whatsapp-float" title="Chat WhatsApp">💬</a>
+
+    <script>
+        // Language Toggle
+        let currentLang = 'id';
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            document.querySelectorAll('[data-id][data-en]').forEach(el => {
+                el.innerHTML = lang === 'id' ? el.getAttribute('data-id') : el.getAttribute('data-en');
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-up, .fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Mobile Menu Toggle
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Close mobile menu if open
+                    document.getElementById('navMenu').classList.remove('active');
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
